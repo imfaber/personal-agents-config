@@ -23,6 +23,12 @@ Format a round like so:
 
 Word each question so "yes" accepts your recommended answer.
 
+## Delivering a round
+
+Use the current harness's user-question tool when it has one — for example `question` in OpenCode, `AskUserQuestion` in Claude Code, `ask_question` in Cursor, or whatever equivalent is exposed. Map each frontier question to it: short header/title, the question body, 2–4 options with label and description where choices exist, and put your recommended option first with `(Recommended)` in its label. Enable multi-select only when more than one answer can apply. Open-ended questions with no discrete options stay in plain text alongside or instead of the tool call.
+
+Render the round through the tool when the whole frontier fits (roughly up to 4 short questions): one call with every question in the round, all from the current frontier. When the round is larger or a question needs a multi-paragraph body, use the Markdown format above. If no user-question tool exists, always use the Markdown format. Wait for the answers before the next round either way; never pull later-round questions forward to fill the tool call.
+
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
 Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. The _decisions_ are the user's: put each to them and wait.

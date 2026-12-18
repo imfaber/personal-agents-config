@@ -1,7 +1,6 @@
 ---
 name: github-pr-review
 description: Use when reviewing GitHub pull requests with gh CLI - creates pending reviews with code suggestions, batches comments, and chooses appropriate event types (COMMENT/APPROVE/REQUEST_CHANGES)
-allowed-tools: AskUserQuestion
 ---
 
 # GitHub PR Review
@@ -10,7 +9,7 @@ allowed-tools: AskUserQuestion
 
 Workflow for reviewing GitHub pull requests using `gh api` to create pending reviews with code suggestions. **Always use pending reviews to batch comments, even under time pressure.**
 
-**CRITICAL: Always get explicit user approval before posting any review comments.** Show exactly what will be posted and ask for yes/no confirmation using AskUserQuestion.
+**CRITICAL: Always get explicit user approval before posting any review comments.** Show exactly what will be posted and ask for yes/no confirmation using the current harness's user-question tool — `question` in OpenCode, `AskUserQuestion` in Claude Code, `ask_question` in Cursor, or the equivalent. If the harness has no such tool, ask a plain yes/no question in chat and wait for the reply.
 
 ## When to Use
 
@@ -66,24 +65,26 @@ gh auth login
 
 1. **Check gh CLI is installed** - Run `gh --version` to verify
 2. **Draft the review** - Analyze PR and prepare all comments
-3. **Show user exactly what will be posted** - Use AskUserQuestion with yes/no
+3. **Show user exactly what will be posted** - Draft in your message, then call the harness's user-question tool with yes/no (plain chat if none)
 4. **Get explicit approval** - Wait for user confirmation
 5. **Post the review** - Only after approval
 
 ### Approval Pattern
 
-Before posting ANY review, use AskUserQuestion to show:
+Before posting ANY review, show the draft in your message, then use the harness's user-question tool to ask:
 - File and line number for each comment
 - Exact comment text (including code suggestions)
 - Event type (APPROVE/REQUEST_CHANGES/COMMENT)
 - Overall review message
+
+Keep the question tool's own question short; put options with your recommended option first, e.g.:
 
 **Example:**
 ```
 Question: "Ready to post this review?"
 Header: "PR Review"
 Options:
-  - Yes, post it: Posts the review as shown
+  - Yes, post it (Recommended): Posts the review as shown
   - No, let me revise: Allows refinement
 ```
 
@@ -244,7 +245,7 @@ Stop if you're thinking:
 
 **Step 1: Draft and show for approval**
 
-First, analyze the PR and draft your comments. Then use AskUserQuestion:
+First, analyze the PR and draft your comments. Show the draft in your message, then ask for confirmation through the harness's user-question tool (plain chat if none):
 
 ```
 I've reviewed PR #123 and found 3 issues. Here's what I'll post:

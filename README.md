@@ -15,6 +15,7 @@ Personal agent configuration shared across projects and tools: global instructio
 - `github-pr-review` — reviews GitHub pull requests with the `gh` CLI, using batched comments and code suggestions.
 - `grill-me` — stress-tests a plan or idea through focused questioning.
 - `grilling` — runs a relentless multi-round design interview that maps decisions as a tree.
+- `task-to-agent-brief` — turns a task description or user story into a repo-grounded Markdown brief for an AI agent, resolving open decisions with `grilling` and making no assumptions.
 - `text-to-user-story` — turns free text into a user story saved as Markdown in the Downloads folder.
 
 ## Skill format

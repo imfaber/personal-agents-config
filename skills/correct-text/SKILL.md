@@ -24,7 +24,12 @@ Three hard rules apply to everything below:
 ## 1. Get the text
 
 If the user already supplied the text, use it. If not, ask for it in one short
-message and wait — do not invent an example or guess what they meant.
+message and wait — do not invent an example or guess what they meant. The text
+is free-form, so ask in plain chat rather than behind selectable options. If a
+genuine either/or choice comes up later, use one call to the current harness's
+user-question tool (`question` in OpenCode, `AskUserQuestion` in Claude Code,
+`ask_question` in Cursor, or the equivalent) with your recommended option first
+marked `(Recommended)`; if no such tool exists, ask in plain Markdown.
 
 ## 2. Correct it once
 

@@ -15,11 +15,17 @@ Two hard rules apply to everything below:
    assumptions, translations, or grammar fixes.
 2. **When in doubt, ask.** If the structure, the role/goal/benefit split, the
    target folder, or the filename is ambiguous, ask before writing anything.
-   When clarification is needed, load the `grilling` skill and use its
-   round-based questioning format to resolve the ambiguity. The exception is
-   text that is simply not a user story: turn it into a well-structured
-   specification (see step 2) and surface any open questions in the output
-   rather than blocking on them first.
+   For a quick single-point clarification, call the current harness's
+   user-question tool once — `question` in OpenCode, `AskUserQuestion` in
+   Claude Code, `ask_question` in Cursor, or the equivalent — with the options
+   and your recommended option first, marked `(Recommended)`. If several answers
+   would unlock later questions, load the `grilling` skill and deliver each round
+   the same way (or in its Markdown format when the round is too large for the
+   tool). If no user-question tool exists, ask the same numbered question(s) in
+   plain Markdown and wait for the reply. The exception is text that is simply
+   not a user story: turn it into a well-structured specification (see step 2)
+   and surface any open questions in the output rather than blocking on them
+   first.
 
 ## 1. Collect the inputs
 
@@ -28,8 +34,8 @@ already supplied one of them, ask only for the missing one.
 
 - Ask both in a single short message, e.g. "What title should the user story
   have, and what is the text?"
-- A multi-choice question tool is fine for structured choices, but the title and
-  the text are free-form: request them in plain conversation.
+- The title and the text are free-form: request them in plain conversation,
+  not through a selectable-options question tool.
 - Never infer a title from the text, and never invent or pad missing text.
 
 ## 2. Check whether the text already is a user story
@@ -87,15 +93,18 @@ free. Never overwrite an existing file silently.
 ## 4. Write the file
 
 - Target directory: the user's Downloads folder (`~/Downloads`, i.e.
-  `%USERPROFILE%\Downloads` on Windows). If it does not exist, ask the user where
-  to save instead — do not create a different folder on your own.
+  `%USERPROFILE%\Downloads` on Windows). If it does not exist, ask the user in
+  plain chat where to save instead — do not create a different folder on your
+  own.
 - Write `# <title>` followed by the story or specification body from step 2. Add
   nothing else: no front matter, no metadata block, no trailing notes, no
   generated summary.
 - Before writing, if anything was inferred rather than copied (for example which
   sentence became the goal), show the proposed content and filename and get a
-  confirmation. When the body is verbatim and the filename is an obvious slug of
-  the title, you may write directly.
+  confirmation. Use one call to the harness's user-question tool when available
+  (recommended first option `Write it as shown`, alternative `Let me revise`),
+  otherwise a plain yes/no question in chat. When the body is verbatim and the
+  filename is an obvious slug of the title, you may write directly.
 
 ## 5. Report the result
 
@@ -109,4 +118,6 @@ beyond verbatim copying, say exactly what changed and why.
 - Title that is only invalid characters: use `user-story.md` (with a numeric
   suffix if needed) and tell the user.
 - More than one candidate user story in the text: ask whether to write one file
-  per story or a single file, and where to split.
+  per story or a single file (one user-question tool call when available, with
+  your recommended layout first marked `(Recommended)`; plain chat otherwise),
+  and ask in plain chat where to split.
