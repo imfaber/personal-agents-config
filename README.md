@@ -11,6 +11,7 @@ Personal agent configuration shared across projects and tools: global instructio
 
 ### Skills
 
+- `implement` — implements a brief/spec/plan/task by detecting the project stack, loading the matching language skill (e.g. `c-sharp`, `c-sharp-net-framework`), and verifying against acceptance criteria.
 - `c-sharp` — modern C# / .NET (net10+, C# 14) guidance: Clean Code, SOLID, DDD, ASP.NET Core, EF Core, Blazor, testing.
 - `c-sharp-net-framework` — C# on .NET Framework (net48/net472, C# 7.3): MVC 5, Web API 2, Web Forms, WCF, EF6, WinForms, MSBuild constraints.
 - `correct-text` — corrects grammar, spelling and punctuation, returning an informal and a formal version in the input language.
