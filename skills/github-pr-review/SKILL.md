@@ -17,6 +17,16 @@ Workflow for reviewing GitHub pull requests using `gh api` to create pending rev
 - Adding code suggestions to PRs
 - Posting review comments with the gh CLI
 
+## Language Skills
+
+Before reviewing changed files, determine the language/framework and load the matching skill:
+
+- **C# / .NET Framework** (`.cs`, `.csproj` targeting `net48`/`net472` or older, `packages.config`, `App.config`/`Web.config`, ASP.NET MVC 5, Web API 2, Web Forms, WCF/ASMX, EF6, WinForms, Windows Services): load `c-sharp-net-framework`
+- **C# / modern .NET** (`.cs`, `.csproj` targeting `net8.0`+/`netstandard`, minimal APIs, ASP.NET Core, EF Core, Blazor, DI, xUnit): load `c-sharp`
+- **Other languages**: load the matching language skill when one is available
+
+If the target framework is ambiguous, inspect the `.csproj` / `.sln` / config files to decide before loading a C# skill. Apply the loaded skill's conventions to all review comments.
+
 ## Prerequisites
 
 **CRITICAL: Check if gh CLI is installed before attempting to use this skill.**
