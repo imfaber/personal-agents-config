@@ -11,6 +11,8 @@ Personal agent configuration shared across projects and tools: global instructio
 
 ### Skills
 
+- `c-sharp` — modern C# / .NET (net10+, C# 14) guidance: Clean Code, SOLID, DDD, ASP.NET Core, EF Core, Blazor, testing.
+- `c-sharp-net-framework` — C# on .NET Framework (net48/net472, C# 7.3): MVC 5, Web API 2, Web Forms, WCF, EF6, WinForms, MSBuild constraints.
 - `correct-text` — corrects grammar, spelling and punctuation, returning an informal and a formal version in the input language.
 - `github-pr-review` — reviews GitHub pull requests with the `gh` CLI, using batched comments and code suggestions.
 - `grill-me` — stress-tests a plan or idea through focused questioning.
