@@ -1,6 +1,6 @@
 ---
 name: github-pr-review
-description: Use when reviewing GitHub pull requests with gh CLI - creates pending reviews with code suggestions, batches comments, and chooses appropriate event types (COMMENT/APPROVE/REQUEST_CHANGES)
+description: Use when reviewing GitHub pull requests with gh CLI - reviews against the project's AGENTS.md and referenced skills, creates pending reviews with code suggestions, batches comments, and chooses appropriate event types (COMMENT/APPROVE/REQUEST_CHANGES)
 ---
 
 # GitHub PR Review
@@ -26,6 +26,19 @@ Before reviewing changed files, determine the language/framework and load the ma
 - **Other languages**: load the matching language skill when one is available
 
 If the target framework is ambiguous, inspect the `.csproj` / `.sln` / config files to decide before loading a C# skill. Apply the loaded skill's conventions to all review comments.
+
+## Project Instructions and Referenced Skills
+
+**Before reviewing changed files, read the project's `AGENTS.md` and load any skills it references.**
+
+1. **Find project instruction files** in the PR's base branch (checkout/working tree, not just the diff):
+   - Repo-root `AGENTS.md`
+   - Any nested `AGENTS.md` under directories containing changed files (e.g. `backend/AGENTS.md`, `frontend/AGENTS.md`) — nested files add to and override the root.
+   - If the PR itself adds or modifies `AGENTS.md` files, read both the base and PR versions and review changes against the new rules.
+2. **Read the full contents** of each relevant `AGENTS.md` (and the global `global-agents.md` if present in the harness). Treat their rules as review criteria: flag violations as findings, and follow their conventions for tone, comment style, and approval requirements.
+3. **Extract referenced skills** — any skill named or implied in `AGENTS.md` (e.g. "load the `api-engineer` skill", "follow `c-sharp` conventions", links to skill files). Load each one via the harness's skill tool; if unavailable, read it from the skills directory. Also load skills referenced by those skills when they apply to the review.
+4. **Apply loaded skills** as review criteria — their rules, checklists, and conventions take precedence over generic review advice, and the project `AGENTS.md` wins on conflicts with both global instructions and skills.
+5. If no `AGENTS.md` exists, proceed with language skills and generic review practices.
 
 ## Prerequisites
 
@@ -74,10 +87,11 @@ gh auth login
 **REQUIRED STEPS (do not skip):**
 
 1. **Check gh CLI is installed** - Run `gh --version` to verify
-2. **Draft the review** - Analyze PR and prepare all comments
-3. **Show user exactly what will be posted** - Draft in your message, then call the harness's user-question tool with yes/no (plain chat if none)
-4. **Get explicit approval** - Wait for user confirmation
-5. **Post the review** - Only after approval
+2. **Load project context** - Read `AGENTS.md` (root + nested) and load referenced skills, plus language skills for changed files
+3. **Draft the review** - Analyze PR against project instructions, referenced skills, and prepare all comments
+4. **Show user exactly what will be posted** - Draft in your message, then call the harness's user-question tool with yes/no (plain chat if none)
+5. **Get explicit approval** - Wait for user confirmation
+6. **Post the review** - Only after approval
 
 ### Approval Pattern
 
@@ -223,6 +237,8 @@ const example = "value";
 | Forgetting single quotes around `comments[][]` | Always quote: `'comments[][path]'` not `comments[][path]` |
 | Not getting commit SHA | Run `gh pr view <NUMBER> --json commits --jq '.commits[-1].oid'` |
 | Using wrong event type | Security/bugs → REQUEST_CHANGES, Style → APPROVE, Questions → COMMENT |
+| Skipping project `AGENTS.md` and skills it references | Read root + nested `AGENTS.md`, load referenced skills, review against them |
+| Only reading `AGENTS.md` in the root | Check nested `AGENTS.md` for directories with changed files |
 
 ## Red Flags - You're About to Violate the Pattern
 
@@ -236,8 +252,9 @@ Stop if you're thinking:
 - **"The approval step slows things down"**
 - **"I'll check for gh later, let me draft the review first"**
 - **"gh is probably installed, no need to check"**
+- **"I know the language, no need to read AGENTS.md or its skills"**
 
-**All of these mean: STOP. Check gh first, get explicit approval, then use pending review.**
+**All of these mean: STOP. Check gh first, load project context, get explicit approval, then use pending review.**
 
 **Why pending reviews?** Take the same time (2 API calls vs 1) but provide critical benefits:
 - Can add more comments if you find additional issues while writing the first
