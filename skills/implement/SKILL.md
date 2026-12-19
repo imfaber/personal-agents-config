@@ -18,6 +18,8 @@ Turn a supplied brief, spec, plan, or task into finished code by selecting and f
 
 ### 2. Detect the stack and select the skill
 
+**First, project rules win.** Read the project's `AGENTS.md` (and any nested one) and load every project-level skill (`.agents/skills/`) whose trigger matches the files you will touch, plus any pre-edit step it requires (e.g. a scope classification/plan). Project-level skills and instructions override the global language skills below; load the global ones only as a supplement where the project is silent.
+
 Inspect the workspace files touched by the task (project manifests, config, existing source and tests).
 
 | Signal in the target project | Load skill |
